@@ -167,6 +167,12 @@ class FounderInterviewEngine:
             assigned_tools=["file_write"]
         ))
 
+        try:
+            from core.orchestrator import MetaOrchestrator
+            nodes = MetaOrchestrator.topological_sort_kahn(nodes)
+        except Exception:
+            pass
+
         return DAGPlan(
             session_id=session_id,
             title=f"Founder Autonomous Software Pod: {system_name}",

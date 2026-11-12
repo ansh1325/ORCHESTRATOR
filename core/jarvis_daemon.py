@@ -41,6 +41,9 @@ class GlobalHotkeyManager:
     def start_hotkey_listener(self) -> bool:
         if self._running:
             return True
+        if sys.platform != "win32" or not hasattr(ctypes, "windll"):
+            logger.debug("Global Windows hotkeys are only supported on Win32.")
+            return False
         self._running = True
 
         def _listener():

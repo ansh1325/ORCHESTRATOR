@@ -47,3 +47,15 @@ def test_orchestrator_founder_mode_routing():
     plan = orch.compile_dag_plan(session_id="test_founder_routing")
     assert len(plan.nodes) >= 6
 
+
+def test_kahn_topological_sort_resolution():
+    from core.models import TaskNode
+    # Create nodes in reverse order of dependency
+    n3 = TaskNode(id="task_c", title="Deploy", agent_type="DeployAgent", description="Deploy app", dependencies=["task_b"])
+    n2 = TaskNode(id="task_b", title="Build", agent_type="BuildAgent", description="Build code", dependencies=["task_a"])
+    n1 = TaskNode(id="task_a", title="Init", agent_type="InitAgent", description="Initialize", dependencies=[])
+
+    sorted_nodes = MetaOrchestrator.topological_sort_kahn([n3, n2, n1])
+    sorted_ids = [n.id for n in sorted_nodes]
+    assert sorted_ids == ["task_a", "task_b", "task_c"]
+

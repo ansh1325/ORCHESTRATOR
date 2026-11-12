@@ -121,5 +121,13 @@ workspaces/master_knowledge_base.json
 workspaces/history.json
 workspaces/workflows.json
 workspaces/scheduled_jobs.json
+workspaces/account_fleet.json
+workspaces/creator_memory.json
+workspaces/fleet_campaigns.json
+workspaces/lead_hunting_dossier.json
+workspaces/lead_notifications.json
+workspaces/quarantined_leads.json
+workspaces/schedules.json
+workspaces/system_catalog.json
 
 

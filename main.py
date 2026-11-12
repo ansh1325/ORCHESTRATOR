@@ -6,6 +6,7 @@ voice-driven Jarvis interaction, live DAG monitoring, and workspace downloads.
 
 import asyncio
 import json
+import os
 import re
 import shutil
 from contextlib import asynccontextmanager
@@ -52,10 +53,18 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Enable CORS for cross-origin local testing
+# Enable CORS for localhost development (restricted to local web UIs by default)
+allowed_origins_env = os.getenv("ALLOWED_ORIGINS")
+allowed_origins = [o.strip() for o in allowed_origins_env.split(",") if o.strip()] if allowed_origins_env else [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000"
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

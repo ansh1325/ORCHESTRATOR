@@ -114,10 +114,13 @@ class WindowsAudioRecorder:
     """Zero-dependency native Windows microphone audio recorder using winmm.dll."""
 
     def __init__(self):
-        self.winmm = ctypes.windll.winmm
+        is_windows = sys.platform == "win32" and hasattr(ctypes, "windll")
+        self.winmm = ctypes.windll.winmm if is_windows else None
         self.temp_file = settings.WORKSPACE_DIR / "temp_mic_recording.wav"
 
     def start_recording(self) -> bool:
+        if not self.winmm:
+            return False
         try:
             self.winmm.mciSendStringW("close recsound", None, 0, None)
             self.winmm.mciSendStringW("open new type waveaudio alias recsound", None, 0, None)
@@ -128,6 +131,8 @@ class WindowsAudioRecorder:
             return False
 
     def stop_recording(self) -> bytes:
+        if not self.winmm:
+            return b""
         try:
             settings.WORKSPACE_DIR.mkdir(parents=True, exist_ok=True)
             self.winmm.mciSendStringW(f"save recsound {str(self.temp_file)}", None, 0, None)

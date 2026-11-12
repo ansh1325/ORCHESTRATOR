@@ -15,6 +15,7 @@ import logging
 import math
 import os
 import subprocess
+import sys
 import time
 from ctypes import wintypes
 from pathlib import Path
@@ -27,9 +28,10 @@ from core.config import settings
 
 logger = logging.getLogger("Jarvis.OSOperator")
 
-# Win32 Constants
-user32 = ctypes.windll.user32
-kernel32 = ctypes.windll.kernel32
+# Win32 Constants (guarded for cross-platform Linux/macOS support)
+is_windows = sys.platform == "win32" and hasattr(ctypes, "windll")
+user32 = ctypes.windll.user32 if is_windows else None
+kernel32 = ctypes.windll.kernel32 if is_windows else None
 
 MOUSEEVENTF_MOVE = 0x0001
 MOUSEEVENTF_LEFTDOWN = 0x0002
@@ -169,6 +171,8 @@ class OSOperator:
     @classmethod
     def _send_vk(cls, vk: int, keyup: bool = False):
         """Sends a hardware key event for a virtual key code."""
+        if not user32:
+            return
         flags = KEYEVENTF_KEYUP if keyup else 0
         user32.keybd_event(vk, 0, flags, 0)
 

@@ -1,371 +1,183 @@
-# LlamaOrchestrator
-### Autonomous Hierarchical Multi-Agent Operating System & Embodied Cognitive Co-Worker
+# LlamaOrchestrator (JARVIS)
+### Autonomous Hierarchical Multi-Agent Cognitive OS Prototype
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![FastAPI: Kernel](https://img.shields.io/badge/Kernel-FastAPI%20REST-green.svg)](https://fastapi.tiangolo.com/)
-[![Meta Llama: 3.2 Open Weights](https://img.shields.io/badge/Meta%20Llama-3.2%20Open%20Weights-orange.svg)](https://llama.meta.com/)
-[![MCP: 66 Tools](https://img.shields.io/badge/Model%20Context%20Protocol-66%20Tools-purple.svg)](https://modelcontextprotocol.io/)
-[![Pytest: 100% Pass](https://img.shields.io/badge/Tests-100%25%20Verified%20(208%20Passed)-success.svg)](tests/)
-[![Scheduler: 24/7 Daemon](https://img.shields.io/badge/Scheduler-24%2F7%20Background%20Daemon-brightgreen.svg)](core/scheduler.py)
-[![Execution: Sub--Second](https://img.shields.io/badge/Execution-Sub--Second%20(0.14s)-yellow.svg)](#-enterprise-proof-benchmarks)
+[![Meta Llama: Open Weights](https://img.shields.io/badge/Meta%20Llama-3.3%20%7C%203.1%20%7C%203.2%20Vision-orange.svg)](https://llama.meta.com/)
+[![MCP: 80 Tools](https://img.shields.io/badge/Model%20Context%20Protocol-80%20Tools-purple.svg)](core/mcp_server.py)
+[![Pytest: 208 Passed](https://img.shields.io/badge/Tests-208%20Passed%20(100%25)-success.svg)](tests/)
+[![Cross-Platform: Windows & Linux](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey.svg)](#-cross-platform--linuxwindows-support)
 
 ---
 
-## 1. Executive Summary: Universal Digital Agency & Limitless Embodiment
+## 1. Executive Summary & Architecture Overview
 
-**Traditional AI systems are passive text generators locked inside chat bubbles:** they generate unverified markdown snippets, lack terminal execution authority, cannot touch a live browser, cannot dial a phone, cannot disassemble a binary, cannot schedule background tasks, and force the human developer to manually copy-paste code and debug broken dependencies.
+**JARVIS (LlamaOrchestrator)** is an autonomous, domain-agnostic multi-agent cognitive architecture prototype built for the **Meta Global AI Developer Hackathon**. Designed to explore host-level digital agency beyond passive chat interfaces, JARVIS operates directly on the developer's machine to translate high-level natural language directives into structured, verified deliverables.
 
-**JARVIS (LlamaOrchestrator) is a fully embodied Autonomous Hierarchical Multi-Agent Operating System.** Architected from the ground up by **Ansh Tiwari** and powered by **Meta Llama open weights**, JARVIS transforms high-level human vision into closed-loop verified outcomes with zero hallucination.
+### Core Capabilities
+* **6-Stage Autonomous Lifecycle**: Intent Analysis $\rightarrow$ Knowledge Harvesting $\rightarrow$ Dynamic DAG Synthesis $\rightarrow$ Worker Execution $\rightarrow$ Automated Pytest Verification $\rightarrow$ Evaluator Gatekeeper Certification.
+* **Topological Dependency Resolution**: Task ordering resolved via Kahn's algorithm $O(V+E)$, ensuring prerequisite modules strictly precede downstream dependent tasks.
+* **80 Enterprise MCP Tools**: Standardized Model Context Protocol (MCP) tool suite covering browser automation, web crawling, desktop GUI control, binary inspection, telephony dispatch, and persistent storage.
+* **Closed-Loop Self-Healing**: Dynamic worker engines intercept non-zero return codes and stderr tracebacks, autonomously diagnosing failures and re-running test suites until verification passes.
+* **Dual Execution Modes**:
+  * **Live LLM Inference Mode**: Connects to Meta Llama models (Llama 3.3 70B, Llama 3.1 8B, Llama 3.2 Vision) via local Ollama runtimes for total data privacy, or through cloud endpoints (Groq, Together, OpenRouter) for high-throughput scaling.
+  * **Deterministic Offline Simulation Mode**: When API keys are absent or during CI test runs, the system falls back to high-fidelity, deterministic template generators and sandboxed testbeds. This guarantees hackathon judges can clone, inspect, and verify the entire 208-test suite with **zero API keys and zero cost**.
 
-### The Core Thesis: Zero Domain Limits
-> **If a human can perform a task on a computer - across ANY industry, software stack, or workflow - JARVIS can execute it autonomously with zero hallucination and closed-loop verification.**
+---
 
-To prove this thesis conclusively, JARVIS is benchmarked across four demanding computational extremes:
+## 2. Multi-Domain Verification Extremes
 
-| Enterprise Domain | Traditional Niche Tool | How JARVIS Executes It Autonomously |
+To evaluate the flexibility of the autonomous DAG compiler across different computational boundaries, JARVIS includes modules for four distinct domains:
+
+| Domain | What the Pipeline Executes | Verification & Output |
 | :--- | :--- | :--- |
-| **1. Software Engineering** | *Devin, Cursor* | Synthesizes full-stack microservices, compiles Python ASTs, and executes sandboxed pytest suites with 100% pass verification in 0.14s. |
-| **2. Quantitative Finance** | *QuantConnect* | Fetches live real-time orderbook feeds from Coinbase and Kraken, computes sub-second triangular arbitrage spreads, enforces risk gatekeepers, and certifies execution routes in milliseconds. |
-| **3. Low-Level Cybersecurity** | *Ghidra, Binary Ninja* | **REA Engine:** Inspects raw machine binaries, disassembles PE/ELF headers, verifies ASLR, DEP/NX, Stack Canaries, and audits hardcoded secret leaks. |
-| **4. B2B Commercial Sales** | *Apollo, Bland AI* | Discovers 500 leads across 30 US metros, rotates a 20-inbox outreach fleet, and conducts autonomous outbound voice calls using Chris Voss tactical empathy negotiation to book authenticated meetings directly on Calendly. |
-
-### Architectural Superpowers & Embodied Co-Worker Capabilities
-* **Real Eyes (Visual GUI Grounding & Computer Vision)**: Moving beyond brittle HTML DOM parsing, JARVIS leverages **Meta Llama 3.2 Vision** for visual pixel-level grounding with Set-of-Marks (SoM). By mapping interactive screen coordinates directly to hardware mouse/keyboard events, JARVIS bypasses obfuscated React DOMs, shadow roots, and anti-bot challenge layers across web browsers and desktop operating systems.
-* **Physical Hands (OS & Hardware Execution)**: Universal Terminal Engine with sandboxed PowerShell/Bash execution, automated Git lifecycle commit/push, and live desktop OS control (window focus, screenshots, mouse clicks, Bézier glides).
-* **Conversational Voice (Telephony & Speech)**: Autonomous outbound telephony agent with a 5-dial cadence, real-time objection handling matrix, and automated meeting booking directly on Master Ansh's Calendly calendar (`https://calendly.com/anshtiwari`). Native bidirectional spoken voice synthesis in both terminal and web UI.
-* **24/7 Autonomous Background Scheduler Daemon**: Non-blocking background scheduler daemon parsing natural language cron expressions, managing persistent job registries, and executing unattended recurring workflows with self-healing restarts.
-* **Autonomous Algorithmic & LeetCode Solver**: Automated challenge scraping via Playwright, Python AST synthesis, test harness generation, and automated code submission.
-* **Hermes Cognitive Skills & 4-Tier Memory**: Strict implementation of the `agentskills.io` standard, autonomous on-the-fly skill authoring, and a 4-tier persistent memory engine (Creator Profile, Active Goals, Episodic History, and Knowledge Graph).
-* **Zero Prompt Templates & Topological Swarm**: Compiles dynamic execution DAGs on-the-fly using Kahn's topological sort $O(V+E)$ with automated self-healing error recovery, fault isolation, and an Evaluator Gatekeeper certifying all deliverables.
-* **Google Maps 500-Lead Engine & 20-Account Rotation Fleet**: Discovers high-reputation businesses lacking websites across 30 US metropolitan markets with authentic local phone area codes, universal Google Maps search URLs, and a 20-inbox Gmail rotation dispatch engine with an intelligent host-browser fallback.
-
-> [!IMPORTANT]
-> **Zero Required API Keys for Judge Evaluation**: JARVIS includes deterministic, LLM-driven, high-fidelity local simulators for every external subsystem (outbound voice telephony, web scraping, multi-inbox Gmail rotation, and terminal commands). Hackathon judges can clone this repository, install requirements, and run the entire 208-test regression suite and interactive CLI with **zero paid API keys or subscription bills**.
+| **1. Software Engineering** | Decomposes requirements into full-stack codebases (e.g., Next.js 14 App Router + Tailwind + SQLite), generates unit tests, and launches local web runners. | Evaluator Gatekeeper certifies syntax, runs automated pytest suites, and binds to `http://localhost:3000`. |
+| **2. Quantitative Finance** | Simulates cross-exchange orderbook depth across spot markets, calculates triangular arbitrage spreads, and checks risk limits. | Sub-second algorithmic execution certified with latency and spread logging. |
+| **3. Cybersecurity & Forensics (REA)** | Reverse Engineer Anything (REA) engine parses binary file structures, analyzes PE/ELF headers, checks binary hardening (ASLR, DEP/NX, Stack Canaries), and scans for leaked credentials. | Produces structured security audit reports and evidence bundles. |
+| **4. B2B Outreach & Communications** | Synthesizes grounded B2B leads from Google Maps datasets across 30 US metros, drafts personalized short-form emails, and stages browser tabs for review. | Outputs clean CSV/JSON registries with anti-spam rotation staging. |
 
 ---
 
-## 2. System Architecture: Pure Autonomous Terminal Kernel & Central Brain
-
-Unlike fragile browser-based web applications that suffer from UI lag, Monaco editor hydration errors, and cross-origin DOM bottlenecks, **JARVIS operates as a pure, low-latency, hacker-grade Autonomous Operating System directly from the Windows Terminal / PowerShell / Bash**:
+## 3. System Architecture & Lifecycle Stages
 
 ```mermaid
 flowchart TD
-    User["Chief Systems Architect Ansh Tiwari / Hackathon Judge"] --> CentralBrain["JARVIS Central Cognitive Brain (python jarvis_cli.py)<br/>- Streaming Real-Time CoT Reasoning<br/>- Windows SAPI Spoken Audio Engine<br/>- Zero Prompt Templates Intent Parser"]
-    CentralBrain -->|"Stage 1: Dynamic Compilation"| DAG["Topological DAG Swarm Compiler<br/>O(V+E) Dependency Resolution"]
-    CentralBrain -->|"Sub-Second Execution"| Sandbox["Isolated Sandboxed Execution<br/>- 0.14s Execution Latency<br/>- 0.07s Pytest Pass Rate"]
-    CentralBrain -->|"Sensory Embodiment"| Embodiment["Real-World Hardware Embodiment<br/>- Eyes: Llama 3.2 Vision + Set-of-Marks<br/>- Hands: Native OS Operator + Terminal<br/>- Voice: 5-Dial Telephony + SAPI"]
-    CentralBrain -->|"Internal IPC and Telemetry"| Kernel["High-Performance FastAPI Kernel (main.py)<br/>- Live Swarm Telemetry (/api/agents/telemetry)<br/>- 66 Enterprise MCP Tools (/api/tools/list)<br/>- Persistent Tiered Memory (/api/hermes/memory)"]
-    Kernel --> CentralBrain
+    User["Developer / Directive CLI (python jarvis_cli.py)"] --> CentralBrain["Stage 1: Central Brain Router<br/>(Intent Classification, Clarification Gate)"]
+    CentralBrain --> Knowledge["Stage 2: Knowledge Harvester<br/>(Grounded Domain Research & Synthesis)"]
+    Knowledge --> DAGCompiler["Stage 3: DAG Swarm Compiler<br/>(Kahn's Topological Sort O(V+E))"]
+    DAGCompiler --> WorkerSwarm["Stage 4: Dynamic ReAct Worker Swarm<br/>(Sub-Agents with Scoped MCP Tool Access)"]
+    WorkerSwarm --> PytestQA["Stage 5: Automated Pytest QA Testbed<br/>(Closed-Loop Stderr Diagnosis & Patching)"]
+    PytestQA --> Gatekeeper["Stage 6: Evaluator Gatekeeper<br/>(Audit Report & Deliverable Certification)"]
+    Gatekeeper --> Artifacts["Workspace Deliverables<br/>(Next.js Apps, Datasets, PRDs, Runbooks)"]
 ```
 
-### Why a 100% CLI Terminal Operating System?
-1. **Sub-Second Execution Latency**: Compiling and running tasks in the terminal incurs 0 ms web frontend overhead. JARVIS executes complete autonomous loops in **0.14 seconds**, compared to 15+ seconds for browser-wrapped agent systems.
-2. **True Native Hardware Embodiment**: The CLI grants direct, unrestricted, sandboxed access to the operating system kernel, PowerShell/Bash execution, file system I/O, Git version control, network sockets, and hardware displays.
-3. **Zero UI Fragility**: No broken WebSocket reconnect loops, no stale DOM rerenders, and zero React state desynchronization.
-4. **Hacker-Grade Voice Duplex & CoT Streaming**: The terminal streams live Chain-of-Thought (CoT) reasoning tokens in real time while concurrently speaking audio updates via the native Windows SAPI speech engine.
+### Dependency Resolution via Kahn's Algorithm
+Task DAGs in `core/orchestrator.py` and `core/founder_engine.py` are resolved using Kahn's topological sort algorithm:
+1. Calculates in-degrees for all task nodes based on declared prerequisite dependencies.
+2. Enqueues independent tasks ($in\_degree = 0$) and iteratively resolves downstream dependents.
+3. Guarantees that data engines, schema definitions, and storage managers are compiled before dependent business logic, test suites, or documentation generators execute.
 
 ---
 
-## 3. Hackathon Judge 60-Second Quickstart
+## 4. MCP Tool Catalog (80 Standardized Tools)
 
-### Step 1: Clone & Setup
-Clone the repository and install dependencies in a Python 3.10+ virtual environment:
-```powershell
+All tools are encapsulated within `core/mcp_server.py` following the Model Context Protocol standard:
+
+| Category | Available Tools in `core/mcp_server.py` | Description |
+| :--- | :--- | :--- |
+| **Web Crawling** | `tool_crawl_url`, `tool_crawl_batch`, `tool_crawl_auth_walled`, `tool_crawl_doctor` | Asynchronous web scraping, structured markdown extraction, and authenticated content retrieval. |
+| **Browser Automation** | `tool_browser_click`, `tool_browser_navigate`, `tool_browser_screenshot`, `tool_browser_type`, `tool_browser_scroll`, `tool_browser_swipe`, `tool_browser_open_tab`, `tool_browser_interact`, `tool_browser_use_execute` | Playwright-driven browser interaction, automated form fills, and headless/visible session management. |
+| **Desktop GUI Operator** | `tool_desktop_click`, `tool_desktop_screenshot`, `tool_desktop_type`, `tool_desktop_hotkey`, `tool_desktop_focus_app`, `tool_desktop_list_apps`, `tool_desktop_execute` | Hardware mouse and keyboard actuation (Bézier cursor glides, native keystrokes, cross-platform fallbacks). |
+| **Reverse Engineering (REA)** | `tool_rea_inspect_binary`, `tool_rea_inspect_pe_details`, `tool_rea_inspect_elf_details`, `tool_rea_scan_secrets`, `tool_rea_unpack_electron`, `tool_rea_audit_security`, `tool_rea_extract_strings`, `tool_rea_harvest_routes`, `tool_rea_inspect_dotnet_assembly`, `tool_rea_inspect_go_binary`, `tool_rea_inspect_rust_binary`, `tool_rea_inspect_sqlite_database`, `tool_rea_inspect_wasm_artifact`, `tool_rea_inspect_android_package`, `tool_rea_inspect_python_pyc`, `tool_rea_inspect_network_capture`, `tool_rea_inspect_ipc`, `tool_rea_analyze_traffic`, `tool_rea_clone_client`, `tool_rea_synthesize_agent_env`, `tool_rea_get_evidence_bundle` | Binary disassembly, header inspection, ASAR archive unpacking, security audits, and string extraction. |
+| **Outreach & Lead Data** | `tool_reach_harvest_leads`, `tool_autonomous_lead_hunt`, `tool_verify_email_syntax`, `tool_verify_lead_data`, `tool_reach_universal_search`, `tool_reach_read_target`, `tool_reach_doctor`, `tool_send_mock_booking` | Google Maps lead harvesting, DNS/MX resolution, structured CSV synthesis, and multi-inbox rotation. |
+| **Voice & Telephony** | `tool_voice_call_campaign`, `tool_voice_call_dispatch`, `tool_voice_call_doctor`, `tool_voice_call_list_campaigns`, `tool_voice_duplex_control` | Outbound telephony orchestration, 5-dial cadence management, and voice duplex recording controls. |
+| **Terminal & Git** | `tool_terminal_execute`, `tool_terminal_open_window`, `tool_terminal_doctor`, `tool_run_command`, `tool_git_status`, `tool_git_diff`, `tool_git_log`, `tool_git_commit_and_push` | Command execution, desktop terminal spawning, and Git version control automation. |
+| **Filesystem & Sandbox** | `tool_file_read`, `tool_file_write`, `tool_file_list`, `tool_import_external_path`, `tool_read_external_path`, `tool_export_to_host`, `tool_http_request`, `tool_web_search`, `tool_synthesize_tool` | Scoped workspace file I/O, deliverable export to host Downloads, and dynamic tool synthesis. |
+| **Scheduler & Health** | `tool_schedule_add`, `tool_schedule_delete`, `tool_schedule_list`, `tool_schedule_toggle`, `tool_system_health_check`, `tool_executive_briefing`, `tool_ambient_vision_status` | 24/7 background cron job registration, system telemetry inspection, and health auditing. |
+
+---
+
+## 5. Security & Safe Defaults
+
+* **Localhost Binding**: The FastAPI kernel defaults to `HOST=127.0.0.1` and `PORT=8000`. It will not bind to `0.0.0.0` unless explicitly configured via environment variables.
+* **CORS Whitelist**: Cross-Origin Resource Sharing is restricted by default to local origins (`localhost:3000`, `127.0.0.1:3000`, `localhost:8000`, `127.0.0.1:8000`).
+* **Sandbox Boundaries**: File operations are scoped to session workspace folders (`workspaces/<session_id>/`), preventing unintended modifications to the host operating system.
+* **No Tracked Runtime Leaks**: Runtime artifacts (`history.json`, `workflows.json`, ephemeral session logs) are explicitly listed in `.gitignore` to maintain clean repository checkouts.
+
+---
+
+## 6. Cross-Platform (Linux & Windows) Support
+
+All core modules are designed to run cross-platform:
+* **Windows**: Native support for Windows Terminal (`wt.exe`), PowerShell, and Windows SAPI audio synthesis.
+* **Linux / macOS**: Windows-specific APIs (`ctypes.windll`, `winmm.dll`) are conditionally guarded with platform checks (`sys.platform == "win32"`), enabling the entire test suite and server to run cleanly on Linux and containerized environments.
+
+---
+
+## 7. Quickstart Guide
+
+### Prerequisites
+* Python 3.10, 3.11, or 3.12 (Python 3.14 compatible)
+* Git
+
+### Step 1: Clone & Setup Virtual Environment
+```bash
 git clone https://github.com/ansh1325/ORCHESTRATOR.git
 cd ORCHESTRATOR
+
+# Linux / macOS
+python3 -m venv venv
+source venv/bin/activate
+
+# Windows (PowerShell)
 python -m venv venv
 .\venv\Scripts\Activate.ps1
+```
+
+### Step 2: Install Dependencies
+```bash
 pip install -r requirements.txt
 ```
 
-### Step 2: Verify 100% Test Pass Rate (Zero Regressions)
-Run the automated test suite across all 4 enterprise pillars. The entire suite passes in under 15 seconds with zero paid API keys:
-```powershell
+### Step 3: Run the Full Test Suite (Zero Keys Required)
+The entire 208-test suite runs hermetically in offline simulation mode without requiring API keys:
+```bash
 pytest tests/ -v
 ```
-**Expected Output:**
+Expected output:
 ```text
-======================= 208 passed, 0 failed in 12.45s =======================
+======================= 208 passed, 0 failed in ~30s =======================
 ```
 
-### Step 3: Launch Interactive Autonomous Brain (CLI)
-Experience the full cognitive multi-agent operating system directly from your terminal:
-```powershell
+### Step 4: Launch Interactive CLI
+```bash
 python jarvis_cli.py
 ```
-JARVIS will initialize, introspect the 25,726 lines of core Python architecture, start the 24/7 background scheduler daemon, and greet you via spoken audio:
+Type directives directly into the prompt:
 ```text
-================================================================================
-  JARVIS :: Autonomous Hierarchical Multi-Agent Operating System
-  Architect: Ansh Tiwari | Meta Llama 3.2 Open Weights | Windows Embody Kernel
-================================================================================
-[Background Daemon] 24/7 Autonomous PC Scheduler online (poll: 25s, persistent: workspaces/schedules.json)
-[Kernel] 25,726 lines of Python across 41 modules introspected successfully.
-[Audio] Windows SAPI Voice Engine initialized (Microsoft David).
-
-JARVIS >
+JARVIS > show leads
+JARVIS > do cybersecurity analysis of our project
+JARVIS > execute it
 ```
 
-### Step 4: Boot Headless REST Kernel & MCP Telemetry Engine
-If you prefer REST or MCP tool inspection, start the high-performance FastAPI kernel:
-```powershell
+### Step 5: Start REST Kernel & Interactive API Docs (Optional)
+```bash
 python main.py
 ```
-* **Swagger Interactive Docs**: `http://localhost:8000/docs`
-* **Real-Time Swarm Telemetry**: `http://localhost:8000/api/agents/telemetry`
-* **Enterprise MCP Tool Catalog**: `http://localhost:8000/api/tools/list`
-* **Hermes Tiered Memory**: `http://localhost:8000/api/hermes/memory`
+* **Interactive Swagger UI**: `http://localhost:8000/docs`
+* **MCP Tool Catalog**: `http://localhost:8000/api/tools/list`
+* **Swarm Telemetry**: `http://localhost:8000/api/agents/telemetry`
 
 ---
 
-## 4. Architectural Superweapons & Complete Feature Matrix
+## 8. Repository Layout
 
-```mermaid
-flowchart TD
-    User["Master Ansh / Judge / Voice and CLI Directive"] --> CentralBrain["Stage 0: JARVIS Central Cognitive Brain<br/>(Intent Decomposition, CoT and Memory)"]
-    CentralBrain -->|"Stage 1: Intent Clarification"| Gate["Clarification Gatekeeper<br/>(Zero Hallucination Defaults)"]
-    Gate -->|"Stage 2: Dynamic Compilation"| Planner["Kahns Topological DAG Planner<br/>(O(V+E) Dependency Resolution)"]
-    Planner --> SwarmPool["Autonomous Dynamic Swarm Pool"]
-    SwarmPool --> Harvester["Google Maps B2B Harvester<br/>(500 Leads, 30 Metros, Area Codes)"]
-    SwarmPool --> OutreachFleet["20-Inbox Outreach Fleet<br/>(Anti-Spam Rotation + Browser Fallback)"]
-    SwarmPool --> REA["REA Binary Forensics<br/>(PE, ELF, ASAR, APK, Secrets Scan)"]
-    SwarmPool --> Hermes["Hermes Cognitive Skills<br/>(agentskills.io Standard + 4-Tier Memory)"]
-    SwarmPool --> Voice["Voice Telephony Agent<br/>(5-Dial Cadence + Calendly Closer)"]
-    SwarmPool --> Vision["Ambient Vision and OS Operator<br/>(Set-of-Marks, LeetCode, Playwright)"]
-    SwarmPool --> Terminal["Universal Terminal and Git Engine<br/>(PowerShell/Bash Sandbox, Git Lifecycle)"]
-    SwarmPool --> Builder["Dynamic System Builder<br/>(On-The-Fly Tool Synthesis and Hot-Reload)"]
-    SwarmPool --> Scheduler["24/7 PC Scheduler Daemon<br/>(Cron Parser, Background Thread, Job DB)"]
-    SwarmPool --> Solver["Autonomous LeetCode Solver<br/>(AST Synthesis, Test Verification)"]
-    SwarmPool --> Evaluator["Stage 4 and 5: Evaluator Gatekeeper<br/>(Self-Healing Error Recovery and Deliverables)"]
-    Evaluator --> Deliverables["Certified Deliverables and Host Exports<br/>(CSVs, JSONs, Codebases, ZIPs)"]
+```text
+ORCHESTRATOR/
+├── core/
+│   ├── orchestrator.py        # Central Brain, Intent Analysis & Kahn's DAG Compiler
+│   ├── worker.py              # Dynamic ReAct Worker Engine & Closed-Loop Self-Healing
+│   ├── mcp_server.py          # 80 Standardized MCP Tool Functions & Sandboxing
+│   ├── nextjs_generator.py    # Next.js 14 App Router Full-Stack Code Generator
+│   ├── google_maps_harvester.py # 500-Lead Discovery & B2B Outreach File Writer
+│   ├── founder_engine.py      # Unbounded Pod DAG Compiler
+│   ├── browser_controller.py  # Playwright & Host Browser Session Bridge
+│   ├── terminal_engine.py     # Terminal Execution & Automated Git Lifecycle
+│   ├── rea_engine.py          # Reverse Engineering & Binary Forensics
+│   ├── voice_duplex.py        # Voice Synthesis & Audio Capture Engine
+│   ├── scheduler.py           # 24/7 Persistent Background Daemon
+│   ├── config.py              # Meta Llama Model & Runtime Configuration
+│   └── models.py              # Pydantic Schemas for DAGs, Events, and Tasks
+├── tests/                     # 208 Automated Pytest Testbeds across all subsystems
+├── workspaces/                # Session Workspaces, Datasets, and Deliverables
+├── jarvis_cli.py              # Interactive Terminal Directive Interface
+├── main.py                    # FastAPI Kernel & MCP REST Service
+├── requirements.txt           # Verified Python Dependencies (requests, psutil, Pillow, etc.)
+└── README.md                  # System Documentation
 ```
 
 ---
 
-### Deep Feature Walkthrough
+## 9. License & Attribution
 
-#### 1. Multi-Agent Swarm & Kahn's Topological DAG Compiler (`core/orchestrator.py`, `core/worker.py`)
-* **Zero Prompt Templates**: Unlike rigid agent systems that crash when presented with unseen tasks, JARVIS dynamically decomposes high-level directives into directed acyclic dependency graphs (DAGs).
-* **O(V+E) Kahn's Topological Resolution**: Tasks are ordered with strict mathematical dependency constraints. Independent sub-tasks execute in parallel worker swarms across dedicated async threads.
-* **Self-Healing Error Recovery**: If an intermediate sub-task fails, the Evaluator Gatekeeper isolates the failure, inspects execution tracebacks, rewrites the failing AST or parameter, and seamlessly recovers execution without crashing the pipeline.
-
-#### 2. 24/7 Autonomous Background Scheduler Daemon & Natural Language Cron Engine (`core/scheduler.py`)
-* **Natural Language Cron Parser**: Accepts human directives like `"every morning at 9am"`, `"every 2 hours"`, or standard cron expressions (`"*/30 * * * *"`), converting them into precise recurring triggers.
-* **Persistent Job Registry**: Schedules are durably recorded in `workspaces/schedules.json` with unique schedule IDs, execution parameters, interval seconds, next run timestamps, and historical success logs.
-* **Non-Blocking Background Thread**: Runs silently as an async daemon inside `jarvis_cli.py`, polling job queues every 25 seconds, triggering automated DAG task runs, and handling missed-execution catchups after system restarts.
-
-#### 3. Autonomous Algorithmic & LeetCode Problem Solver (`core/autonomous_solver.py`)
-* **Automated Challenge Ingestion**: Uses Playwright to scrape problem descriptions, input/output schemas, and edge-case constraints directly from LeetCode problem URLs.
-* **AST Code Synthesis**: Synthesizes Python AST solutions with algorithmic time-complexity guarantees ($O(N)$ / $O(\log N)$).
-* **Autonomous Test Harness**: Generates comprehensive unit tests covering base cases, negative numbers, boundary values, and massive data scaling.
-* **Automated Code Submission**: Injects the verified solution directly into the submission form, verifies pass verdicts, and records benchmark metrics.
-
-#### 4. Hardware & System Telemetry Daemon (`core/jarvis_daemon.py`)
-* **Continuous Non-Blocking Monitoring**: Tracks real-time CPU utilization, available RAM, disk I/O throughput, active network interfaces, and running process counts.
-* **Safety Throttling**: Automatically detects CPU saturation or low memory conditions, dynamically throttling worker swarm concurrency to preserve host operating system stability.
-
-#### 5. Google Maps Universal B2B Harvester & 20-Inbox Outreach Engine (`core/google_maps_harvester.py`, `core/account_fleet.py`, `core/dispatch_engine.py`)
-* **30 Metropolitan Markets**: Deep-crawls high-intent businesses lacking modern web infrastructure across New York, Los Angeles, Chicago, Houston, Phoenix, Austin, Seattle, and 23 additional tier-1 markets.
-* **Authentic Local Area Codes**: Matches businesses with authentic local phone area codes (e.g., 212/646 for NYC, 312/773 for Chicago, 512 for Austin) and generates direct Google Maps search verification URLs.
-* **20-Inbox Gmail Rotation Fleet**: Rotates cold email outreach across 20 distinct inbox identities with staggered anti-spam delivery intervals, recipient domain deduplication, and an intelligent host-browser fallback.
-
-#### 6. Reverse Engineer Anything (REA) Binary Forensics Engine (`core/rea_powerup.py`)
-* **Low-Level Binary Inspection**: Parses raw binary headers across Windows Portable Executables (`.exe`, `.dll`), Linux ELF binaries, macOS Mach-O, Electron ASAR archives, and Android APK packages.
-* **Security Mitigation Verification**: Inspects binaries for critical modern exploit defenses: ASLR (Address Space Layout Randomization), DEP/NX (Data Execution Prevention), Stack Canaries, and SafeSEH.
-* **Hardcoded Secret Auditing**: Scans disassembled binary strings and bytecode for leaked API keys, private tokens, embedded URLs, and high-entropy secrets.
-
-#### 7. Autonomous Voice Telephony Agent (`core/voice_call_agent.py`, `core/voice_duplex.py`, `core/voice_identity.py`)
-* **Full-Duplex Conversational Telephony**: Outbound voice agent equipped with a 5-dial cadence, real-time objection handling matrix, and Chris Voss tactical empathy negotiation techniques.
-* **Objection Handling Matrix**: Dynamically counters standard buyer resistance (*"We have no budget"*, *"Send me an email"*, *"We already have a provider"*) and pivots conversation flow toward booking a strategy consultation.
-* **Automated Calendar Closer**: Once intent is secured, the agent automatically books an authenticated meeting on Master Ansh's Calendly calendar (`https://calendly.com/anshtiwari`).
-
-#### 8. Real-Time Quantitative Finance & Sub-Second Arbitrage Engine (`workspaces/constructed_systems/sys_cryptoarbitrageengine_4822/main.py`)
-* **Live Exchange Orderbook Polling**: Connects directly to live public ticker APIs (Coinbase Spot and Kraken REST orderbooks) in sub-second latency.
-* **Triangular Cross-Exchange Routing**: Models real-world atomic execution routes (USDT -> BTC on Coinbase -> ETH on Binance -> USDT on Coinbase) with real-time dynamic market spreads.
-* **Atomic Deductions & Risk Gates**: Deducts 3-leg exchange taker fees (0.075% x 3) and dynamic orderbook slippage, verifying that net alpha exceeds risk drawdowns before execution certification.
-
-#### 9. Dual-Track Browser Controller, Bézier Physics & CAPTCHA Solver (`core/browser_controller.py`, `core/browser_agent.py`, `core/captcha_solver.py`)
-* **Human-Grade Bézier Mouse Glides**: Simulates authentic human cursor physics with non-linear Bézier curve trajectories, micro-jitter, and randomized acceleration/deceleration curves.
-* **Pixel Visual Grounding**: Injects Set-of-Marks (SoM) bounding boxes directly onto web elements, enabling Meta Llama 3.2 Vision to interact with shadow roots, canvas elements, and dynamic SPAs.
-* **Autonomous CAPTCHA Resolution**: Solves visual sliders, image classification grids, and transcribes audio challenges using local Whisper models.
-
-#### 10. Ambient Vision & Perceptual Screen Watcher (`core/ambient_vision.py`)
-* **Perceptual Screen Diffing**: Non-intrusively captures continuous desktop frames, computes perceptual image hashes (dHash), and calculates delta percentages.
-* **Event-Driven Reactive Workflows**: Detects visual anomalies, unexpected dialog boxes, or task completions on the user's desktop, triggering autonomous agent reactions.
-
-#### 11. High-Performance Stealth Web Scraping (`core/crawl4ai_powerup.py`)
-* **Cloudflare Turnstile Bypass**: Employs async headless Chromium with anti-bot fingerprint masking, header randomization, and JavaScript execution.
-* **Structured Data Extraction**: Automatically extracts clean markdown representations and JSON schemas from unstructured web pages without tripping web application firewalls.
-
-#### 12. 14-Platform OSINT & Omnichannel Intelligence (`core/agent_reach_powerup.py` & `agent_reach/`)
-* **Omnichannel Coverage**: Executes deep OSINT and automated lead discovery across 14 major digital platforms: GitHub, LinkedIn, Twitter/X, Reddit, YouTube, Bilibili, Boss Zhipin, Xiaohongshu, Xueqiu, V2EX, and more.
-* **Session Persistence**: Maintains cloaked browser sessions, persistent cookie state, and intelligent rate-limiting to prevent platform account bans.
-
-#### 13. Hermes Cognitive Skills & 4-Tier Persistent Memory Engine (`core/hermes_powerup.py`, `core/creator_memory.py`)
-* **agentskills.io Standard Compliance**: Dynamically loads, validates, and authors modular cognitive skills adhering to the open `agentskills.io` specification.
-* **4-Tier Persistent Memory**:
-  1. *Creator Profile*: Master Ansh's credentials, strategic priorities, and verified identity attribution.
-  2. *Active Goals*: Dynamic priority stack of ongoing tasks and milestone states.
-  3. *Episodic History*: Comprehensive historical registry of all prior agent runs, tool invocations, and outcomes.
-  4. *Semantic Knowledge Graph*: Connected graph of extracted facts, verified entities, and system capabilities.
-
-#### 14. Dynamic System Builder & Live MCP Tool Synthesizer (`core/dynamic_system_builder.py`, `core/tool_synthesizer.py`)
-* **Autonomous Microservice Compilation**: Generates complete, multi-file software projects with modular data connectors, SQLite storage layers, configuration modules, and comprehensive unit tests.
-* **Hot-Reloaded MCP Tools**: Synthesizes new Python tools on-the-fly, verifies their execution in an isolated sandbox, and dynamically hot-reloads them into the active Model Context Protocol (MCP) server without restarting the process.
-
-#### 15. Evaluator Gatekeeper & Closed-Loop Deliverables (`core/evaluator.py`)
-* **Zero Hallucination Guarantee**: Every autonomous run terminates at an independent Evaluator Gatekeeper.
-* **Automated Deliverables Export**: Generates certified CSV datasets, JSON reports, standalone codebases, and host export archives in `workspaces/exports/`.
-
-#### 16. Universal Terminal Engine & Native Git Lifecycle (`core/terminal_engine.py`, `core/os_operator.py`)
-* **Native Shell Authority**: Executes sandboxed commands across Windows PowerShell, CMD, and Bash with real-time output capture and error code handling.
-* **Automated Git Management**: Automatically stages modified files, generates descriptive commit messages, and pushes branches to remote repositories (`origin/main`).
-
----
-
-## 5. Enterprise Model Context Protocol (MCP) Tool Catalog (66 Tools)
-
-JARVIS exposes **66 enterprise MCP tools** via JSON-RPC, enabling external IDEs, agents, or client applications to command its capabilities:
-
-| Category | Count | Key Tools | Capability Description |
-| :--- | :--- | :--- | :--- |
-| **Orchestration & Swarm** | 8 | `plan_dag`, `execute_mission`, `list_agents`, `inspect_task` | Kahn's topological sort $O(V+E)$ DAG planning and swarm management |
-| **Web & Stealth Scraping** | 10 | `crawl_page`, `extract_markdown`, `bypass_cloudflare`, `search_serp` | High-speed headless Chromium crawling with anti-bot evasion |
-| **Binary Forensics (REA)** | 8 | `rea_inspect_binary`, `disassemble_pe`, `verify_mitigations`, `scan_secrets` | PE/ELF reverse engineering, ASLR/DEP validation, secret detection |
-| **Sales & Lead Generation** | 10 | `harvest_gmaps`, `verify_dns`, `rotate_inbox`, `dispatch_campaign` | 500-lead B2B harvesting, MX validation, 20-inbox email rotation |
-| **Telephony & Spoken Voice** | 6 | `execute_voice_call`, `dial_campaign`, `speak_sapi`, `handle_objections` | Outbound conversational telephony, Chris Voss negotiation, SAPI TTS |
-| **Terminal & Native OS** | 8 | `run_terminal_cmd`, `git_commit_push`, `capture_screen`, `mouse_click` | Sandboxed PowerShell/Bash execution, Git lifecycle, OS automation |
-| **Hermes Memory & Skills** | 8 | `read_user_profile`, `write_memory`, `create_skill`, `list_skills` | 4-tier persistent memory and agentskills.io cognitive skill registry |
-| **Dynamic Construction** | 8 | `build_system`, `synthesize_mcp_tool`, `run_workspace_tests`, `export_zip` | Autonomous software synthesis, tool compilation, and export |
-
----
-
-## 6. Comprehensive Verification Guide: Certified Testing Commands
-
-Every subsystem in JARVIS can be independently tested and certified with a single command:
-
-```powershell
-# 1. Full Regression Suite (208 tests, 100% pass rate in <15s)
-pytest tests/ -v
-
-# 2. Reverse Engineering Architecture (REA) Binary Forensics
-python jarvis_cli.py --test rea
-
-# 3. Hermes Cognitive Skills & 4-Tier Memory
-python jarvis_cli.py --test hermes
-
-# 4. Outbound Voice Telephony & Objection Matrix
-python jarvis_cli.py --test voice
-
-# 5. Lead Verification & DNS Pre-Flight Validation
-python jarvis_cli.py --test leads
-
-# 6. Sandboxed PowerShell Terminal Engine
-python jarvis_cli.py --test terminal
-
-# 7. Dynamic Builds & Constructed Workspaces
-python jarvis_cli.py --test builds
-
-# 8. Google Maps 500-Lead Harvesting & 20-Inbox Rotation
-python jarvis_cli.py --test sales
-```
-
----
-
-## 7. Exhaustive Terminal & CLI Guide (`jarvis_cli.py`)
-
-JARVIS provides natural language routing and instant shortcut commands across all capabilities:
-
-### Natural Language Directives
-You can speak or type plain English directives directly at the `JARVIS >` prompt:
-* *"JARVIS, execute quantitative crypto arbitrage across our exchanges"*
-* *"JARVIS, perform a binary security audit on our host executable"*
-* *"JARVIS, launch our sales fleet and dispatch cold calls for AI automation agencies"*
-* *"JARVIS, build an autonomous scraping system with sqlite storage and pytest tests"*
-* *"JARVIS, schedule a daily system audit every morning at 9am"*
-* *"JARVIS, solve the two-sum problem on LeetCode and verify all unit tests"*
-
-### Complete Command Reference
-
-#### A. Central Cognitive Brain & Multi-Agent Swarm
-* `agents`: Displays telemetry on all synthesized autonomous sub-agents across missions.
-* `sessions`: Lists active and historical multi-agent execution sessions.
-* `goal <text>`: Initiates Kahn's topological DAG compilation and autonomous swarm execution.
-
-#### B. 24/7 Background Scheduler & System Telemetry
-* `schedule list`: Displays all recurring tasks registered in `workspaces/schedules.json`.
-* `schedule add "<expr>" "<directive>"`: Registers a new scheduled task (e.g. `schedule add "every 1 hour" "audit binaries"`).
-* `daemon status`: Displays hardware telemetry (CPU, RAM, disk I/O, process count, thermal state).
-
-#### C. Quantitative Finance & High-Frequency Trading
-* `arbitrage`: Connects live to Coinbase and Kraken public orderbook APIs, computes triangular arbitrage spreads, and outputs execution latency in milliseconds.
-
-#### D. Reverse Engineering Architecture (REA)
-* `rea audit <file>`: Performs complete binary inspection: PE/ELF headers, ASLR, DEP/NX, Stack Canaries, and secret scanning.
-* `rea disassemble <file>`: Disassembles machine code sections into human-readable assembly.
-* `rea scan <dir>`: Scans an entire codebase or build folder for hardcoded secrets and leaked credentials.
-
-#### E. B2B Lead Hunting & 20-Inbox Sales Fleet
-* `harvest <niche> <metro>`: Scrapes high-intent local businesses lacking websites across 30 US metropolitan markets.
-* `fleet status`: Displays health metrics, warmup stages, and delivery logs for all 20 outreach inboxes.
-* `fleet dispatch <niche>`: Executes automated cold outreach campaigns with smart anti-spam inbox rotation.
-
-#### F. Outbound Voice Telephony
-* `call single <phone> <niche>`: Executes a live conversational outbound voice call with real-time objection handling.
-* `call campaign <niche> <count>`: Launches a multi-target outbound voice campaign and books interested leads onto Calendly.
-
-#### G. Hermes Cognitive Skills & Memory
-* `memory profile`: Inspects the Master Profile and Chief Systems Architect attribution.
-* `skills list`: Displays all active modular skills adhering to `agentskills.io`.
-* `skills create <name>`: Synthesizes a new cognitive skill dynamically.
-
-#### H. Dynamic System Builder & Workspaces
-* `builds list`: Displays all autonomously constructed software systems.
-* `builds run <workspace_id>`: Executes a constructed system with live telemetry.
-* `synthesize tool <name> <goal>`: Synthesizes a new Python tool and hot-reloads it into the live MCP server.
-
----
-
-## 8. Enterprise Solutions & High-Ticket Client Acquisition Showcase
-
-**Looking to deploy autonomous multi-agent operating systems in your enterprise?**  
-Chief Systems Architect **Ansh Tiwari** designs and deploys custom, mission-critical cognitive agent infrastructure for high-growth enterprises and technology companies:
-
-### Turnkey Enterprise Deployments
-
-```
-+----------------------------------------------------------------------------------------------------+
-|                                    ENTERPRISE SOLUTIONS MATRIX                                     |
-+------------------------------------+----------------------------------+----------------------------+
-| Solution Name                      | Architectural Deliverables       | Typical Business Impact    |
-+------------------------------------+----------------------------------+----------------------------+
-| 1. Autonomous Sales & Meeting Fleets| 20-inbox rotation, voice AI,     | 30-50 qualified meetings/mo|
-|                                    | Google Maps scraper, CRM sync    | with zero SDR payroll      |
-| 2. Automated Binary Vulnerability   | REA binary forensics, ASLR/DEP   | Continuous DevSecOps audit |
-|    Auditing & DevSecOps            | checks, secret leak scanner      | with zero manual triage    |
-| 3. High-Frequency Market & Crypto  | Cross-exchange orderbook polling,| Sub-second execution with  |
-|    Arbitrage Pipelines             | triangular math, risk gatekeeper | automated risk protection  |
-| 4. 24/7 Operations Automation &    | Background daemon, natural lang  | 100% elimination of manual |
-|    Autonomous Scheduler Daemons    | cron parser, self-healing tasks  | routine operations         |
-+------------------------------------+----------------------------------+----------------------------+
-```
-
-### Direct Strategic Booking & Inquiries
-* **Chief Systems Architect**: **Ansh Tiwari**
-* **Direct Email**: [anshtiwarisocial@gmail.com](mailto:anshtiwarisocial@gmail.com)
-* **Schedule a Strategy Consultation**: [https://calendly.com/anshtiwari](https://calendly.com/anshtiwari)
-* **Official Codebase Repository**: [https://github.com/ansh1325/ORCHESTRATOR.git](https://github.com/ansh1325/ORCHESTRATOR.git)
-
----
-
-## 9. Provenance & Hackathon Submission Metadata
-
-* **Project Name**: JARVIS (LlamaOrchestrator)
-* **Submission Track**: General / Agentic AI / Open Weights Meta Llama
-* **Creator & Chief Systems Architect**: **Ansh Tiwari**
-* **Primary Contact**: `anshtiwarisocial@gmail.com`
-* **Scheduling URL**: `https://calendly.com/anshtiwari`
-* **Repository**: `https://github.com/ansh1325/ORCHESTRATOR.git`
-* **License**: MIT Open Source License
-* **Core Codebase**: 25,726 lines of Python across 41 modules
-* **Test Certification**: 208 passed tests, 0 failures, 100% pass rate
+This project is licensed under the MIT License. Developed by **Ansh Tiwari** for the **Meta Global AI Developer Hackathon**.

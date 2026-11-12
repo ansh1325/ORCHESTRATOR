@@ -934,6 +934,40 @@ class MetaOrchestrator:
             return None
         return None
 
+    @staticmethod
+    def topological_sort_kahn(nodes: list[TaskNode]) -> list[TaskNode]:
+        """
+        Kahn's Topological Sort Algorithm O(V + E) for strict DAG dependency resolution.
+        Ensures prerequisite tasks strictly precede dependent downstream tasks.
+        """
+        if not nodes or len(nodes) <= 1:
+            return nodes
+
+        in_degree: dict[str, int] = {n.id: 0 for n in nodes}
+        node_map: dict[str, TaskNode] = {n.id: n for n in nodes}
+        adj_list: dict[str, list[str]] = {n.id: [] for n in nodes}
+
+        for n in nodes:
+            for dep in n.dependencies:
+                if dep in adj_list:
+                    adj_list[dep].append(n.id)
+                    in_degree[n.id] += 1
+
+        queue = [n.id for n in nodes if in_degree[n.id] == 0]
+        sorted_nodes: list[TaskNode] = []
+
+        while queue:
+            curr_id = queue.pop(0)
+            sorted_nodes.append(node_map[curr_id])
+            for neighbor in adj_list.get(curr_id, []):
+                in_degree[neighbor] -= 1
+                if in_degree[neighbor] == 0:
+                    queue.append(neighbor)
+
+        if len(sorted_nodes) == len(nodes):
+            return sorted_nodes
+        return nodes
+
     def compile_dag_plan(self, session_id: str) -> DAGPlan:
         """Convenience method to compile DAG plan for a session ID."""
         session = self.sessions[session_id]
@@ -1200,6 +1234,8 @@ class MetaOrchestrator:
                 estimated_duration_sec=25
             )
 
+        if plan and plan.nodes:
+            plan.nodes = self.topological_sort_kahn(plan.nodes)
         session.dag_plan = plan
         return plan
 

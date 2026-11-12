@@ -41,8 +41,8 @@ class Settings:
     LOCAL_LLM_URL: str | None = os.getenv("LOCAL_LLM_URL") or os.getenv("OLLAMA_BASE_URL")
     
     # Meta Llama & High-Capacity Models
-    META_MODEL_ORCHESTRATOR: str = os.getenv("META_MODEL_ORCHESTRATOR", "openai/gpt-oss-120b")
-    META_MODEL_WORKER: str = os.getenv("META_MODEL_WORKER", "openai/gpt-oss-120b")
+    META_MODEL_ORCHESTRATOR: str = os.getenv("META_MODEL_ORCHESTRATOR", "llama-3.3-70b-versatile")
+    META_MODEL_WORKER: str = os.getenv("META_MODEL_WORKER", "llama-3.1-8b-instant")
     
     # Workspaces
     WORKSPACE_DIR: Path = Path(os.getenv("WORKSPACE_DIR", str(BASE_DIR / "workspaces"))).resolve()

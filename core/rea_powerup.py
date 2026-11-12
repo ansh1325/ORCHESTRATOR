@@ -625,7 +625,13 @@ class ReverseEngineerAnythingEngine:
             # Optional physical unpacking if extract_to is provided
             unpacked_path = None
             if extract_to:
-                out_dir = Path(extract_to)
+                out_dir = Path(extract_to).resolve()
+                try:
+                    if not out_dir.is_relative_to(settings.WORKSPACE_DIR.resolve()) and not out_dir.is_relative_to(settings.BASE_DIR.resolve()):
+                        out_dir = settings.WORKSPACE_DIR / "unpacked_asar"
+                except AttributeError:
+                    if not str(out_dir).startswith(str(settings.WORKSPACE_DIR.resolve())):
+                        out_dir = settings.WORKSPACE_DIR / "unpacked_asar"
                 out_dir.mkdir(parents=True, exist_ok=True)
                 (out_dir / "asar_manifest.json").write_text(json.dumps({
                     "target": str(p),

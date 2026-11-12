@@ -921,12 +921,13 @@ class MetaOrchestrator:
                             assigned_tools=["file_write", "file_read"]
                         ))
 
+                sorted_nodes = Orchestrator.topological_sort_kahn(nodes)
                 plan = DAGPlan(
                     session_id=session.session_id,
                     title=data.get("title", f"Autonomous Swarm: {session.vision[:40]}"),
                     objective=data.get("objective", session.vision),
-                    nodes=nodes,
-                    estimated_duration_sec=len(nodes) * 8
+                    nodes=sorted_nodes,
+                    estimated_duration_sec=len(sorted_nodes) * 8
                 )
                 session.dag_plan = plan
                 return plan

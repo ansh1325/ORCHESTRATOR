@@ -322,10 +322,14 @@ class BuildManager:
         if not target_file:
             return {"success": False, "error": f"No runnable entrypoint found in build '{workspace_id}'."}
 
-        ws_dir = Path(build.absolute_path)
-        exec_path = ws_dir / target_file
-        if not exec_path.exists():
-            return {"success": False, "error": f"Target entrypoint file '{target_file}' does not exist in {ws_dir}."}
+        ws_dir = Path(build.absolute_path).resolve()
+        exec_path = (ws_dir / target_file).resolve()
+        try:
+            if not exec_path.is_relative_to(ws_dir) or not exec_path.exists():
+                return {"success": False, "error": f"Target entrypoint file '{target_file}' is invalid or outside workspace."}
+        except AttributeError:
+            if not str(exec_path).startswith(str(ws_dir)) or not exec_path.exists():
+                return {"success": False, "error": f"Target entrypoint file '{target_file}' is invalid or outside workspace."}
 
         cmd = [sys.executable, str(exec_path)]
         if args:

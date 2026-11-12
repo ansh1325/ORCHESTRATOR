@@ -5,7 +5,7 @@
 [![FastAPI: Kernel](https://img.shields.io/badge/Kernel-FastAPI%20REST-green.svg)](https://fastapi.tiangolo.com/)
 [![Meta Llama: Open Weights](https://img.shields.io/badge/Meta%20Llama-3.3%20%7C%203.1%20%7C%203.2%20Vision-orange.svg)](https://llama.meta.com/)
 [![MCP: 80 Tools](https://img.shields.io/badge/Model%20Context%20Protocol-80%20Tools-purple.svg)](core/mcp_server.py)
-[![Pytest: 208 Passed](https://img.shields.io/badge/Tests-208%20Passed%20(100%25)-success.svg)](tests/)
+[![Pytest: 209 Passed](https://img.shields.io/badge/Tests-209%20Passed%20(100%25)-success.svg)](tests/)
 [![Cross-Platform: Windows & Linux](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-lightgrey.svg)](#-cross-platform--linuxwindows-support)
 
 ---
@@ -21,7 +21,7 @@
 * **Closed-Loop Self-Healing**: Dynamic worker engines intercept non-zero return codes and stderr tracebacks, autonomously diagnosing failures and re-running test suites until verification passes.
 * **Dual Execution Modes**:
   * **Live LLM Inference Mode**: Connects to Meta Llama models (Llama 3.3 70B, Llama 3.1 8B, Llama 3.2 Vision) via local Ollama runtimes for total data privacy, or through cloud endpoints (Groq, Together, OpenRouter) for high-throughput scaling.
-  * **Deterministic Offline Simulation Mode**: When API keys are absent or during CI test runs, the system falls back to high-fidelity, deterministic template generators and sandboxed testbeds. This guarantees hackathon judges can clone, inspect, and verify the entire 208-test suite with **zero API keys and zero cost**.
+  * **Deterministic Offline Simulation Mode**: When API keys are absent or during CI test runs, the system falls back to high-fidelity, deterministic template generators and sandboxed testbeds. This guarantees hackathon judges can clone, inspect, and verify the entire 209-test suite with **zero API keys and zero cost**.
 
 ---
 
@@ -81,7 +81,8 @@ All tools are encapsulated within `core/mcp_server.py` following the Model Conte
 
 * **Localhost Binding**: The FastAPI kernel defaults to `HOST=127.0.0.1` and `PORT=8000`. It will not bind to `0.0.0.0` unless explicitly configured via environment variables.
 * **CORS Whitelist**: Cross-Origin Resource Sharing is restricted by default to local origins (`localhost:3000`, `127.0.0.1:3000`, `localhost:8000`, `127.0.0.1:8000`).
-* **Sandbox Boundaries**: File operations are scoped to session workspace folders (`workspaces/<session_id>/`), preventing unintended modifications to the host operating system.
+* **Local Development Security Model**: The API server is architected as an internal developer harness and local automation kernel. In accordance with local developer use, it binds to loopback (`127.0.0.1`) without external token auth. Do not expose this local development port to untrusted public networks without an authenticating reverse proxy.
+* **Sandbox Boundaries**: File operations and binary unpacking are scoped to session workspace folders (`workspaces/<session_id>/`), with path containment checks preventing unintended modifications to host directories.
 * **No Tracked Runtime Leaks**: Runtime artifacts (`history.json`, `workflows.json`, ephemeral session logs) are explicitly listed in `.gitignore` to maintain clean repository checkouts.
 
 ---
@@ -120,13 +121,13 @@ pip install -r requirements.txt
 ```
 
 ### Step 3: Run the Full Test Suite (Zero Keys Required)
-The entire 208-test suite runs hermetically in offline simulation mode without requiring API keys:
+The entire 209-test suite runs hermetically in offline simulation mode without requiring API keys:
 ```bash
 pytest tests/ -v
 ```
 Expected output:
 ```text
-======================= 208 passed, 0 failed in ~30s =======================
+======================= 209 passed, 0 failed =======================
 ```
 
 ### Step 4: Launch Interactive CLI

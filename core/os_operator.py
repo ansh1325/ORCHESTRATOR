@@ -72,6 +72,8 @@ class OSOperator:
     @classmethod
     def get_screen_resolution(cls) -> tuple[int, int]:
         """Returns the primary screen resolution (width, height) in pixels."""
+        if not user32:
+            return 1920, 1080
         try:
             w = user32.GetSystemMetrics(0)
             h = user32.GetSystemMetrics(1)
@@ -84,6 +86,8 @@ class OSOperator:
     @classmethod
     def get_cursor_position(cls) -> tuple[int, int]:
         """Returns the current mouse cursor coordinates (x, y)."""
+        if not user32:
+            return 0, 0
         pt = wintypes.POINT()
         if user32.GetCursorPos(ctypes.byref(pt)):
             return pt.x, pt.y
@@ -95,6 +99,8 @@ class OSOperator:
         Moves the mouse cursor to target coordinates.
         Supports realistic Bezier curve easing to simulate human hand glide.
         """
+        if not user32:
+            return False
         try:
             if not smooth or steps <= 1:
                 user32.SetCursorPos(int(x), int(y))
@@ -123,6 +129,8 @@ class OSOperator:
     @classmethod
     def click(cls, x: int | None = None, y: int | None = None, button: str = "left", double: bool = False) -> bool:
         """Clicks at coordinates or at current position using native hardware events."""
+        if not user32:
+            return False
         try:
             if x is not None and y is not None:
                 cls.move_mouse(x, y, smooth=True, steps=10)
@@ -155,6 +163,8 @@ class OSOperator:
     @classmethod
     def drag_and_drop(cls, start_x: int, start_y: int, end_x: int, end_y: int, steps: int = 20) -> bool:
         """Performs a hardware mouse drag from start coordinates to end coordinates."""
+        if not user32:
+            return False
         try:
             cls.move_mouse(start_x, start_y, smooth=True, steps=10)
             time.sleep(0.1)
@@ -211,6 +221,8 @@ class OSOperator:
     @classmethod
     def type_text(cls, text: str, delay: float = 0.02) -> bool:
         """Types string directly into currently focused window using keyboard events."""
+        if not user32:
+            return False
         try:
             for ch in text:
                 if ch == "\n":

@@ -1,5 +1,9 @@
 # LlamaOrchestrator (JARVIS)
 ### Autonomous Hierarchical Multi-Agent Cognitive OS Prototype
+
+> **Video Walkthrough Demo:** [Watch Meta Hackathon Demo on LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7526667658872918018/)  
+> **Repository:** [https://github.com/ansh1325/ORCHESTRATOR](https://github.com/ansh1325/ORCHESTRATOR)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![FastAPI: Kernel](https://img.shields.io/badge/Kernel-FastAPI%20REST-green.svg)](https://fastapi.tiangolo.com/)
